@@ -1,26 +1,75 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import Checkboxes from "./CheckBoxes";
 
-function App() {
+export default function App() {
+  const checkboxesData = [
+    {
+      id: 1,
+      name: "Electronics",
+      checked: false,
+      children: [
+        {
+          id: 2,
+          name: "Mobile phones",
+          checked: false,
+          children: [
+            {
+              id: 3,
+              name: "iPhone",
+              checked: false,
+            },
+            {
+              id: 4,
+              name: "Android",
+              checked: false,
+            },
+          ],
+        },
+        {
+          id: 5,
+          name: "Laptops",
+          checked: false,
+          children: [
+            {
+              id: 6,
+              name: "MacBook",
+              checked: false,
+            },
+            {
+              id: 7,
+              name: "Surface Pro",
+              checked: false,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 8,
+      name: "Books",
+      checked: false,
+      children: [
+        {
+          id: 9,
+          name: "Fiction",
+          checked: false,
+        },
+        {
+          id: 10,
+          name: "Non-fiction",
+          checked: false,
+        },
+      ],
+    },
+    {
+      id: 11,
+      name: "Toys",
+      checked: false,
+    },
+  ];
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Checkboxes defaultCheckboxData={checkboxesData} />
     </div>
   );
 }
-
-export default App;
