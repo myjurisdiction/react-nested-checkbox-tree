@@ -6,21 +6,8 @@ import {
   useRef,
   useState,
 } from "react";
-
-type CheckedState = boolean | "indeterminate";
-
-type CheckboxItem = {
-  id: number;
-  name: string;
-  checked?: CheckedState;
-  children?: CheckboxItem[];
-};
-
-type CheckBoxProps = {
-  item: CheckboxItem;
-  onChange: (e: ChangeEvent<HTMLInputElement>, checkBoxId: number) => void;
-  isParent?: boolean;
-};
+import { CheckboxItem, CheckBoxProps } from "./types";
+import { normalizeCheckbox, updateCheckboxes } from "./utils";
 
 export default function WrapperCheckBoxes({
   defaultCheckboxData,
@@ -31,65 +18,6 @@ export default function WrapperCheckBoxes({
   const [checkBoxState, setCheckBoxState] = useState(() =>
     defaultCheckboxData.map(normalizeCheckbox),
   );
-
-  function deriveChecked(children: CheckboxItem[]): CheckedState {
-    if (children.every((child) => child.checked === true)) return true;
-    if (children.every((child) => child.checked === false)) return false;
-    return "indeterminate";
-  }
-
-  function normalizeCheckbox(item: CheckboxItem): CheckboxItem {
-    const children = item.children?.map(normalizeCheckbox);
-
-    return {
-      ...item,
-      checked: children?.length
-        ? deriveChecked(children)
-        : item.checked === true,
-      ...(children ? { children } : {}),
-    };
-  }
-
-  function setSubtreeChecked(
-    item: CheckboxItem,
-    checked: boolean,
-  ): CheckboxItem {
-    const children = item.children?.map((child) =>
-      setSubtreeChecked(child, checked),
-    );
-
-    return { ...item, checked, ...(children ? { children } : {}) };
-  }
-
-  function updateCheckboxes(
-    items: CheckboxItem[],
-    targetId: number,
-    checked: boolean,
-  ): [CheckboxItem[], boolean] {
-    let found = false;
-
-    const updated = items.map((item) => {
-      if (item.id === targetId) {
-        found = true;
-        return setSubtreeChecked(item, checked);
-      }
-
-      if (!item.children?.length) return item;
-
-      const [children, childFound] = updateCheckboxes(
-        item.children,
-        targetId,
-        checked,
-      );
-
-      if (!childFound) return item;
-
-      found = true;
-      return { ...item, children, checked: deriveChecked(children) };
-    });
-
-    return found ? [updated, true] : [items, false];
-  }
 
   const handleOnChange = (
     event: ChangeEvent<HTMLInputElement>,
