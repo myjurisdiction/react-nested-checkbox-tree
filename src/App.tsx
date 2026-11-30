@@ -1,4 +1,4 @@
-import Checkboxes from "./CheckBoxes";
+import WrapperCheckBoxes from "./CheckBoxes";
 
 export default function App() {
   const checkboxesData = [
@@ -15,12 +15,12 @@ export default function App() {
             {
               id: 3,
               name: "iPhone",
-              checked: false,
+              checked: true,
             },
             {
               id: 4,
               name: "Android",
-              checked: false,
+              checked: true,
             },
           ],
         },
@@ -32,12 +32,12 @@ export default function App() {
             {
               id: 6,
               name: "MacBook",
-              checked: false,
+              checked: true,
             },
             {
               id: 7,
               name: "Surface Pro",
-              checked: false,
+              checked: true,
             },
           ],
         },
@@ -63,13 +63,13 @@ export default function App() {
     {
       id: 11,
       name: "Toys",
-      checked: false,
+      checked: true,
     },
   ];
 
   return (
     <div>
-      <Checkboxes defaultCheckboxData={checkboxesData} />
+      <WrapperCheckBoxes defaultCheckboxData={checkboxesData} />
     </div>
   );
 }
