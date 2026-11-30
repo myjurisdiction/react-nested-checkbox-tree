@@ -1,46 +1,101 @@
-# Getting Started with Create React App
+# React Nested Checkbox Tree
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A reusable hierarchical checkbox component built with **React and TypeScript**, inspired by the [GreatFrontend](https://www.greatfrontend.com/) coding challenge.
 
-## Available Scripts
+The component renders nested checkboxes in a tree structure and manages selection states across parent-child relationships.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Hierarchical Rendering:** Recursively renders nested checkboxes with multiple levels of depth.
+- **Parent-Child Synchronization:** Selecting or deselecting a parent updates all its descendants.
+- **Automatic Parent Updates:** Parent selection states are recalculated when child selections change.
+- **Indeterminate State:** Supports partially selected parent checkboxes when only some descendants are selected.
+- **Recursive State Management:** Handles nested checkbox structures without hardcoding hierarchy levels.
+- **TypeScript Support:** Uses strongly typed interfaces for checkbox data and component props.
+- **Reusable Components:** Separates checkbox rendering and state management logic.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Tech Stack
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- React
+- TypeScript
+- JavaScript (ES6+)
+- HTML5 & CSS3
 
-### `npm test`
+## Example Data Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```ts
+type CheckboxItem = {
+  id: number;
+  name: string;
+  checked: boolean;
+  children?: CheckboxItem[];
+};
 
-### `npm run build`
+const checkboxData: CheckboxItem[] = [
+  {
+    id: 1,
+    name: "Frontend",
+    checked: false,
+    children: [
+      { id: 2, name: "React", checked: false },
+      { id: 3, name: "TypeScript", checked: false },
+    ],
+  },
+  {
+    id: 4,
+    name: "Backend",
+    checked: false,
+    children: [
+      { id: 5, name: "Node.js", checked: false },
+      { id: 6, name: "PostgreSQL", checked: false },
+    ],
+  },
+];
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Checkbox Selection Behavior
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 1. Selecting a Parent
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+When a parent checkbox is selected, all its nested children are automatically selected.
 
-### `npm run eject`
+### 2. Deselecting a Parent
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+When a parent checkbox is deselected, all its descendants are deselected.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 3. Selecting Individual Children
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+A parent becomes fully checked when all its children are selected.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### 4. Partial Selection
 
-## Learn More
+When only some children are selected, the parent displays an indeterminate state.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 5. Recursive Updates
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Selection changes propagate through the checkbox hierarchy, supporting multiple levels of nested items.
+
+## Key Concepts Practiced
+
+- Recursive React components
+- Tree data structures and traversal
+- Controlled checkbox inputs
+- State immutability
+- Parent-child state synchronization
+- React hooks (`useState`, `useRef`)
+- DOM manipulation using checkbox refs
+- TypeScript component typing
+
+## Learning Outcomes
+
+This challenge demonstrates how to build interactive UI components around hierarchical data structures while keeping selection states consistent.
+
+It reinforces important frontend engineering concepts such as recursion, state management, component composition, and handling complex user interactions.
+
+## Challenge Reference
+
+Inspired by the **Nested Checkboxes** problem on [GreatFrontend](https://www.greatfrontend.com/).
+
+## License
+
+MIT
